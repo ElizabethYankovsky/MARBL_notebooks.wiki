@@ -1,4 +1,4 @@
-### Instructions for running the 1D Column Model with MARBL enabled (On Cheyenne)
+### Instructions for running the 1D Column Model with MARBL enabled (on Cheyenne)
 
 ***
 
@@ -10,8 +10,8 @@
 
 ***
 
-4) Once you're inside of the KPP directory, you can make modifications to **MOM_input** or **MOM_override** to control various aspects of your run. I'm happy to help out with this. Here are a few changes I made. Again, you can see all of this in the directory **/glade/u/home/eyankovsky/MOM6-examples/ocean_only/my_single_column/KPP**.
-- In **MOM_override** I set CESM_INPUTDIR = "INPUT/BATS" (this is where I place all of the initial conditions for the MARBL tracers)
+4) Once you're inside of the **KPP** directory, you can make modifications to **MOM_input** or **MOM_override** to control various aspects of your run. I'm happy to help out with this. Here are a few changes I made. Again, you can see all of this in the directory **/glade/u/home/eyankovsky/MOM6-examples/ocean_only/my_single_column/KPP**.
+- In **MOM_override** I set `CESM_INPUTDIR = "INPUT/BATS"` (this is where I place all of the initial conditions for the MARBL tracers)
 - I've been running the single column experiment for the [BATS](https://en.wikipedia.org/wiki/Bermuda_Atlantic_Time-series_Study#:~:text=The%20Bermuda%20Atlantic%20Time%2Dseries,N%2064%C2%B010%E2%80%B2W%20.) location. In order to do this, one has to first create the initial condition files for the MARBL tracers that correspond to that location. I do this in the Generate_IC_Files.ipynb [here](https://github.com/ElizabethYankovsky/MARBL_notebooks/blob/master/Generate_IC_Files.ipynb). Once you run the model, it will generate an initial state filed called **MOM_IC.nc** that you can compare against your own initial condition file to make sure the model is initialized properly, this is done in Check_MARBL_initialization.ipynb [here](https://github.com/ElizabethYankovsky/MARBL_notebooks/blob/master/Check_MARBL_initialization.ipynb).
 ![image](https://user-images.githubusercontent.com/36739566/197352054-6d47549c-ba2f-4998-98d2-8dc859e2f1d1.png)
 
