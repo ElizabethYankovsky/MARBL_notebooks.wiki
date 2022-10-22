@@ -13,47 +13,25 @@
 - I've been running the single column experiment for the [BATS](https://en.wikipedia.org/wiki/Bermuda_Atlantic_Time-series_Study#:~:text=The%20Bermuda%20Atlantic%20Time%2Dseries,N%2064%C2%B010%E2%80%B2W%20.) location. In order to do this, one has to first create the initial condition files for the MARBL tracers that correspond to that location. I do this in the Generate_IC_Files.ipynb [here](https://github.com/ElizabethYankovsky/MARBL_notebooks/blob/master/Generate_IC_Files.ipynb). Once you run the model, it will generate an initial state filed called **MOM_IC.nc** that you can compare against your own initial condition file to make sure the model is initialized properly, this is done in Check_MARBL_initialization.ipynb [here](https://github.com/ElizabethYankovsky/MARBL_notebooks/blob/master/Check_MARBL_initialization.ipynb).
 - I changed the file **diag_table** to save all of the MARBL tracer information (you can copy what I have there)
 - Make sure you also specify the following in **MOM_input**:
-
-`! === module MOM_fixed_initialization ===`
-`USE_MARBL_TRACERS = True`
-                                `! "[Boolean] default = False`
-                                `! If true, use the MARBL tracer package."`
-`! === module MARBL_tracers ===`
-`MARBL_TRACERS_IC_FILE = "IC_FILE_COLUMN.nc" ! default = "ecosys_jan_IC_omip_MOM_tx0.66v1_c211008.nc"`
-                                `! The file in which the MARBL tracers initial values can be found.`
-`MARBL_FESEDFLUX_FILE = "MARBL_FESEDFLUX_FILE_COLUMN.nc" ! default = "fesedflux_total_reduce_oxic_tx0.66v1.c211020.nc"`
-                                `! The file in which the iron sediment flux forcing field can be found.`
-`MARBL_FEVENTFLUX_FILE = "MARBL_FEVENTFLUX_FILE_COLUMN.nc" ! default = "feventflux_5gmol_tx0.66v1.c211020.nc"`
-                                `! The file in which the iron vent flux forcing field can be found.`
-***
+```
+! === module MOM_fixed_initialization ===
+USE_MARBL_TRACERS = True
+                                ! "[Boolean] default = False
+                                ! If true, use the MARBL tracer package."
+! === module MARBL_tracers ===
+MARBL_TRACERS_IC_FILE = "IC_FILE_COLUMN.nc" ! default = "ecosys_jan_IC_omip_MOM_tx0.66v1_c211008.nc"
+                                ! The file in which the MARBL tracers initial values can be found.
+MARBL_FESEDFLUX_FILE = "MARBL_FESEDFLUX_FILE_COLUMN.nc" ! default = "fesedflux_total_reduce_oxic_tx0.66v1.c211020.nc"
+                                ! The file in which the iron sediment flux forcing field can be found.
+MARBL_FEVENTFLUX_FILE = "MARBL_FEVENTFLUX_FILE_COLUMN.nc" ! default = "feventflux_5gmol_tx0.66v1.c211020.nc"
+                                ! The file in which the iron vent flux forcing field can be found.
+```
 
 
 
 5) You'll see that I have a file called submit_cheyenne in the KPP directory. Here are its contents:
-> `#!/bin/bash`
 
-> `### Job Name`
-> `#PBS -N MARBL_test`
 
-> `### Project code`
-> `#PBS -A P93300070`
-> `#PBS -l walltime=02:59:00`
-> `#PBS -q regular`
-
-> `### Merge output and error files`
-> `#PBS -j oe`
-> `#PBS -k eod`
-
-> `### Select 2 nodes with 36 CPUs each for a total of 72 MPI processes`
-> `#PBS -l select=1:ncpus=1:mpiprocs=1`
-
-> `### Send email on abort, begin and end`
-> `#PBS -m abe`
-> `### Specify mail recipient`
-> `#PBS -M eay8226@nyu.edu`
-
-> `### Run the executable`
-> `mpiexec_mpt ../../../build/intel/ocean_only/repro/MOM6`
 
 To submit I job I simply do 'qsub submit_cheyenne' which submits this job to the queue. In that file you'll have to modify the mail recipient (otherwise you'll spam me with updates about your jobs :) )
 ​
