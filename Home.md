@@ -4,7 +4,7 @@
 
 1) You will first need to build MOM6-Examples as described by Mike Levy [here](https://github.com/mnlevy1981/MOM6-examples/wiki/Building-MOM6-examples-with-MARBL). 
 
-2) Now, if you go into the directory **MOM6-examples/ocean_only/single_column** you will see there are several directories including BML, EPBL, and KPP. These represent different choices one can make for the vertical parameterizations ([more info in the MOM6 docs](https://mom6.readthedocs.io/en/main/parameterizations_vertical.html)). I suggest starting with the K-Profile Parameterization (KPP), which is a traditionally used scheme. This is the one that I've been working with for now.
+2) Now, if you go into the directory **MOM6-examples/ocean_only/single_column** you will see there are several directories including **BML**, **EPBL**, and **KPP**. These represent different choices one can make for the vertical parameterizations ([more info in the MOM6 docs](https://mom6.readthedocs.io/en/main/parameterizations_vertical.html)). I suggest starting with the K-Profile Parameterization (KPP), which is a traditionally used scheme. This is the one that I've been working with for now.
 
 3) My recommendation is to leave the single_column directory intact and make your own copy of that directory that you'll be working with and modifying; for example, I've created **/glade/u/home/eyankovsky/MOM6-examples/ocean_only/my_single_column/**. Within that is the KPP directory that I've been performing simulations in (feel free to look at that).
 
