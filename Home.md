@@ -1,5 +1,7 @@
 ### Instructions for running the 1D Column Model with MARBL enabled (On Cheyenne)
 
+***
+
 1) You will first need to build MOM6-Examples as described by Mike Levy [here](https://github.com/mnlevy1981/MOM6-examples/wiki/Building-MOM6-examples-with-MARBL). 
 
 2) Now, if you go into the directory **MOM6-examples/ocean_only/single_column** you will see there are several directories including BML, EPBL, and KPP. These represent different choices one can make for the vertical parameterizations ([more info in the MOM6 docs](https://mom6.readthedocs.io/en/main/parameterizations_vertical.html)). I suggest starting with the K-Profile Parameterization (KPP), which is a traditionally used scheme. This is the one that I've been working with for now.
@@ -31,16 +33,37 @@ MARBL_FEVENTFLUX_FILE = "MARBL_FEVENTFLUX_FILE_COLUMN.nc" ! default = "feventflu
 
 5) You'll see that I have a file called submit_cheyenne in the KPP directory. Here are its contents:
 
+```
+#!/bin/bash
 
+### Job Name
+#PBS -N MARBL_test
+
+### Project code
+#PBS -A P93300070
+#PBS -l walltime=02:59:00
+#PBS -q regular
+
+### Merge output and error files
+#PBS -j oe
+#PBS -k eod
+
+### Select 2 nodes with 36 CPUs each for a total of 72 MPI processes
+#PBS -l select=1:ncpus=1:mpiprocs=1
+
+### Send email on abort, begin and end
+#PBS -m abe
+### Specify mail recipient
+#PBS -M eay8226@nyu.edu
+
+### Run the executable
+mpiexec_mpt ../../../build/intel/ocean_only/repro/MOM6
+```
 
 To submit I job I simply do 'qsub submit_cheyenne' which submits this job to the queue. In that file you'll have to modify the mail recipient (otherwise you'll spam me with updates about your jobs :) )
 ​
 To check the status of the job do 'qstat -u yourusername'.
 
 6) If the job ran successfully you can start analyzing the data! You can see some basic analysis that I've performed in Basic_analysis.ipynb [here](https://github.com/ElizabethYankovsky/MARBL_notebooks/blob/master/Basic_analysis.ipynb).
-
-
-
-***
 
 ***
