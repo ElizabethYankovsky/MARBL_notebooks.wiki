@@ -30,30 +30,30 @@
 
 
 5) You'll see that I have a file called submit_cheyenne in the KPP directory. Here are its contents:
-`#!/bin/bash
+> `#!/bin/bash`
 
-### Job Name
-#PBS -N MARBL_test
+> `### Job Name`
+> `#PBS -N MARBL_test`
 
-### Project code
-#PBS -A P93300070
-#PBS -l walltime=02:59:00
-#PBS -q regular
+> `### Project code`
+> `#PBS -A P93300070`
+> `#PBS -l walltime=02:59:00`
+> `#PBS -q regular`
 
-### Merge output and error files
-#PBS -j oe
-#PBS -k eod
+> `### Merge output and error files`
+> `#PBS -j oe`
+> `#PBS -k eod`
 
-### Select 2 nodes with 36 CPUs each for a total of 72 MPI processes
-#PBS -l select=1:ncpus=1:mpiprocs=1
+> `### Select 2 nodes with 36 CPUs each for a total of 72 MPI processes`
+> `#PBS -l select=1:ncpus=1:mpiprocs=1`
 
-### Send email on abort, begin and end
-#PBS -m abe
-### Specify mail recipient
-#PBS -M eay8226@nyu.edu
+> `### Send email on abort, begin and end`
+> `#PBS -m abe`
+> `### Specify mail recipient`
+> `#PBS -M eay8226@nyu.edu`
 
-### Run the executable
-mpiexec_mpt ../../../build/intel/ocean_only/repro/MOM6`
+> `### Run the executable`
+> `mpiexec_mpt ../../../build/intel/ocean_only/repro/MOM6`
 
 To submit I job I simply do 'qsub submit_cheyenne' which submits this job to the queue. In that file you'll have to modify the mail recipient (otherwise you'll spam me with updates about your jobs :) )
 ​
