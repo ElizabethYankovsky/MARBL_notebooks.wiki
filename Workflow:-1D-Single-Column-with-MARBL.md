@@ -32,6 +32,7 @@ MARBL_FEVENTFLUX_FILE = "MARBL_FEVENTFLUX_FILE_COLUMN.nc" ! default = "feventflu
 ```
 
 
+***
 
 5) You'll see that I have a file called submit_cheyenne in the KPP directory. Here are its contents:
 
@@ -65,6 +66,8 @@ mpiexec_mpt ../../../build/intel/ocean_only/repro/MOM6
 To submit I job I simply do 'qsub submit_cheyenne' which submits this job to the queue. In that file you'll have to modify the mail recipient (otherwise you'll spam me with updates about your jobs :) )
 ​
 To check the status of the job do 'qstat -u yourusername'.
+
+***
 
 6) If the job ran successfully you can start analyzing the data! You can see some basic analysis that I've performed in Basic_analysis.ipynb [here](https://github.com/ElizabethYankovsky/MARBL_notebooks/blob/master/Basic_analysis.ipynb).
 
